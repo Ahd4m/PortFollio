@@ -1,0 +1,394 @@
+:root{
+  --bg:#0a0a0c;
+  --bg-panel:#151517;
+  --bg-panel-alt:#101012;
+  --ink:#e9e9ec;
+  --ink-soft:#9a9aa4;
+  --line:rgba(255,255,255,.09);
+  --accent:#0099ff;
+  --accent-soft:rgba(0,153,255,.16);
+  --accent-text:#7cc4ff;
+  --white:#ffffff;
+  --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+a{color:inherit;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+@media (max-width:640px){.wrap{padding:0 18px;}}
+
+/* ---------- global background texture (Uiverse.io by HarryHeywood04) ---------- */
+.bg-grid{
+  position:fixed;inset:0;z-index:-2;
+  background-color:#111111;
+  background-image:linear-gradient(32deg, rgba(8,8,8,.74) 30px, transparent);
+  background-size:60px 60px;
+  background-position:-5px -5px;
+}
+
+/* ---------- top nav ---------- */
+.topnav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,10,12,.82);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topnav .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.topnav .brand{
+  font-family:var(--mono);font-size:.86rem;font-weight:500;letter-spacing:.02em;
+}
+.topnav nav{display:flex;gap:22px;align-items:center;}
+.topnav nav a{
+  font-size:.86rem;text-decoration:none;color:var(--ink-soft);
+  border-bottom:1px solid transparent;padding-bottom:2px;
+}
+.topnav nav a:hover{color:var(--white);border-color:var(--accent);}
+@media (max-width:640px){.topnav nav{gap:14px;} .topnav nav a{font-size:.76rem;}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  color:var(--white);
+  padding:84px 0 60px;
+}
+/* Uiverse.io by SelfMadeSystem — animated rain streaks, scoped to hero */
+.bg-rain{
+  position:absolute;inset:0;z-index:0;
+  --c:#0099ff;
+  background-color:#000;
+  background-image: radial-gradient(4px 100px at 0px 235px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 117.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 252px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 252px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 150px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 75px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 253px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 253px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 204px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 204px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 102px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 134px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 134px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 67px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 179px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 179px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 89.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 299px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 299px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 149.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 215px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 215px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 107.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 281px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 281px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 140.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 158px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 158px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 79px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 210px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 210px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 105px, var(--c) 100%, #0000 150%);
+  background-size:
+    300px 235px,300px 235px,300px 235px,
+    300px 252px,300px 252px,300px 252px,
+    300px 150px,300px 150px,300px 150px,
+    300px 253px,300px 253px,300px 253px,
+    300px 204px,300px 204px,300px 204px,
+    300px 134px,300px 134px,300px 134px,
+    300px 179px,300px 179px,300px 179px,
+    300px 299px,300px 299px,300px 299px,
+    300px 215px,300px 215px,300px 215px,
+    300px 281px,300px 281px,300px 281px,
+    300px 158px,300px 158px,300px 158px,
+    300px 210px,300px 210px,300px 210px;
+  animation: rain-fall 150s linear infinite;
+}
+.bg-rain::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background-image: radial-gradient(ellipse 1.5px 2px at 1.5px 50%, #0000 0, #0000 90%, #000 100%);
+  background-size:25px 8px;
+}
+.hero .wrap{position:relative;z-index:1;}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.75) 100%);
+  z-index:1;pointer-events:none;
+}
+@keyframes rain-fall {
+  0% {
+    background-position:
+      0px 220px,3px 220px,151.5px 337.5px,
+      25px 24px,28px 24px,176.5px 150px,
+      50px 16px,53px 16px,201.5px 91px,
+      75px 224px,78px 224px,226.5px 350.5px,
+      100px 19px,103px 19px,251.5px 121px,
+      125px 120px,128px 120px,276.5px 187px,
+      150px 31px,153px 31px,301.5px 120.5px,
+      175px 235px,178px 235px,326.5px 384.5px,
+      200px 121px,203px 121px,351.5px 228.5px,
+      225px 224px,228px 224px,376.5px 364.5px,
+      250px 26px,253px 26px,401.5px 105px,
+      275px 75px,278px 75px,426.5px 180px;
+  }
+  to {
+    background-position:
+      0px 6800px,3px 6800px,151.5px 6917.5px,
+      25px 13632px,28px 13632px,176.5px 13758px,
+      50px 5416px,53px 5416px,201.5px 5491px,
+      75px 17175px,78px 17175px,226.5px 17301.5px,
+      100px 5119px,103px 5119px,251.5px 5221px,
+      125px 8428px,128px 8428px,276.5px 8495px,
+      150px 9876px,153px 9876px,301.5px 9965.5px,
+      175px 13391px,178px 13391px,326.5px 13540.5px,
+      200px 14741px,203px 14741px,351.5px 14848.5px,
+      225px 18770px,228px 18770px,376.5px 18910.5px,
+      250px 5082px,253px 5082px,401.5px 5161px,
+      275px 6375px,278px 6375px,426.5px 6480px;
+  }
+}
+
+.hero .eyebrow{
+  font-family:var(--mono);font-size:.8rem;color:var(--accent-text);
+  margin:0 0 18px;
+}
+.hero h1{
+  font-family:var(--mono);
+  font-weight:600;
+  font-size:clamp(2rem, 5vw, 3.1rem);
+  margin:0 0 14px;
+  letter-spacing:-.01em;
+}
+.hero p.lead{
+  max-width:60ch;
+  font-size:1.05rem;
+  color:#d3d6db;
+  margin:0 0 32px;
+}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:10px 28px;
+  font-size:.86rem;color:#a9adb5;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  margin-top:8px;
+}
+.hero .meta strong{color:var(--white);font-weight:500;}
+
+/* schematic strip */
+.schematic{
+  margin-top:44px;
+  display:flex;flex-wrap:wrap;
+  position:relative;
+}
+.schematic .rail{
+  position:absolute;left:0;right:0;top:19px;height:1px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+}
+.node{
+  position:relative;z-index:1;
+  flex:1 1 140px;
+  min-width:140px;
+  padding-right:18px;
+  margin-bottom:20px;
+}
+.node .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--accent);
+  border:2px solid #06263d;
+  box-shadow:0 0 0 1px var(--accent), 0 0 8px var(--accent);
+  margin-bottom:12px;
+}
+.node .code{font-family:var(--mono);font-size:.72rem;color:var(--accent-text);}
+.node .label{font-size:.82rem;color:#c7cbd1;margin-top:2px;max-width:20ch;}
+
+/* ---------- CTA button (Uiverse.io by adamgiebl) ---------- */
+.button{
+  font-family:var(--sans);
+  font-size:15px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgb(56,56,56) 0%, rgb(36,36,36) 66%, rgb(41,41,41) 100%);
+  color:rgb(218,218,218);
+  border:none;
+  padding:2px;
+  font-weight:700;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  display:inline-block;
+  text-decoration:none;
+}
+.button span{
+  border-radius:10px;
+  padding:.8em 1.3em;
+  padding-right:1.2em;
+  text-shadow:0px 0px 20px #4b4b4b;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:inherit;
+  transition:all .3s;
+  background-color:rgb(29,29,29);
+  background-image: radial-gradient(at 95% 89%, rgb(15,15,15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgb(17,17,17) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, rgb(29,29,29) 0px, transparent 50%);
+}
+.button:hover span{background-color:rgb(26,25,25);}
+.button-overlay{
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(rgb(48,47,47) .0000001%, rgb(51,51,51) .000104%) 60% 60%/600% 600%;
+  filter:opacity(10%) contrast(105%);
+  -webkit-filter:opacity(10%) contrast(105%);
+}
+.button svg{width:15px;height:15px;flex:0 0 auto;}
+.hero .button{margin-top:6px;}
+
+/* ---------- section shell ---------- */
+section{padding:64px 0;position:relative;}
+section.alt{background:var(--bg-panel-alt);}
+.section-head{margin-bottom:36px;max-width:62ch;}
+.section-head .kicker{
+  font-family:var(--mono);font-size:.78rem;color:var(--accent-text);
+  margin:0 0 8px;
+}
+.section-head h2{
+  font-size:1.6rem;margin:0 0 10px;font-weight:600;color:var(--white);
+}
+.section-head p{color:var(--ink-soft);margin:0;font-size:.98rem;}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+.about-grid p{margin:0 0 16px;font-size:1rem;color:#d3d5da;}
+.fact-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.fact-list li{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:12px 0;border-bottom:1px solid var(--line);
+  font-size:.92rem;
+}
+.fact-list span:first-child{color:var(--ink-soft);}
+.fact-list span:last-child{font-family:var(--mono);text-align:right;color:var(--white);}
+
+/* ---------- competency panels ---------- */
+.comp-panel{
+  position:relative;
+  border:1px solid var(--line);
+  background:var(--bg-panel);
+  padding:26px 28px 8px;
+  margin-bottom:22px;
+}
+.comp-panel::before,.comp-panel::after,
+.comp-panel .bl::before,.comp-panel .bl::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--accent);border-style:solid;}
+.comp-panel::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.comp-panel::after{top:-1px;right:-1px;border-width:2px 2px 0 0;}
+.comp-panel .bl::before{bottom:-1px;left:-1px;border-width:0 0 2px 2px;}
+.comp-panel .bl::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.comp-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+.comp-head .code{font-family:var(--mono);color:var(--accent-text);font-size:.85rem;}
+.comp-head h3{font-size:1.15rem;margin:0;font-weight:600;color:var(--white);}
+
+details.subcomp{border-top:1px solid var(--line);padding:14px 0;}
+details.subcomp:last-of-type{margin-bottom:8px;}
+details.subcomp summary{
+  cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:.96rem;font-weight:500;color:#e2e3e6;
+}
+details.subcomp summary::-webkit-details-marker{display:none;}
+details.subcomp summary::after{
+  content:"+";font-family:var(--mono);color:var(--accent);
+  font-size:1.1rem;flex:0 0 auto;
+}
+details.subcomp[open] summary::after{content:"–";}
+details.subcomp .evidence{margin-top:14px;display:flex;flex-direction:column;gap:12px;}
+.evidence-item{
+  border-left:2px solid var(--accent);
+  padding:2px 0 2px 14px;
+  font-size:.92rem;color:var(--ink-soft);
+}
+.evidence-item .tag{
+  display:inline-block;font-family:var(--mono);font-size:.72rem;
+  color:#03263d;background:var(--accent-text);
+  padding:1px 7px;border-radius:2px;margin-bottom:6px;
+}
+.evidence-item p{margin:0;color:#d6d8dc;}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+@media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+.proj-card{
+  border:1px solid var(--line);background:var(--bg-panel);
+  padding:20px 22px;display:flex;flex-direction:column;gap:10px;
+}
+.proj-card.stage{
+  grid-column:1/-1;
+  background:#0d1e2b;color:var(--white);border-color:#173049;
+}
+.proj-card .top-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.proj-card h4{margin:0;font-size:1.02rem;font-weight:600;color:var(--white);}
+.proj-card .date{font-family:var(--mono);font-size:.76rem;color:var(--accent-text);}
+.proj-card.stage .date{color:var(--accent-text);}
+.proj-card p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.proj-card.stage p{color:#bcd2e0;}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.chip{
+  font-family:var(--mono);font-size:.7rem;
+  border:1px solid var(--line);padding:2px 8px;border-radius:20px;
+  color:var(--ink-soft);
+}
+.proj-card.stage .chip{border-color:#1f3f5c;color:#a9c6da;}
+.comp-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.comp-links span{
+  font-family:var(--mono);font-size:.68rem;
+  width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--accent);color:var(--accent-text);border-radius:50%;
+}
+.proj-card.stage .comp-links span{border-color:var(--accent-text);color:var(--accent-text);}
+
+/* ---------- veille timeline ---------- */
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{
+  content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;
+  background:repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 11px);
+}
+.tl-item{position:relative;padding-bottom:30px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:"";position:absolute;left:-26px;top:4px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg-panel-alt);border:2px solid var(--accent);
+}
+.tl-item .seq{font-family:var(--mono);font-size:.76rem;color:var(--accent-text);}
+.tl-item h4{margin:4px 0 4px;font-size:1rem;font-weight:600;color:var(--white);}
+.tl-item p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* ---------- footer ---------- */
+footer{
+  background:#000;color:#9099a1;
+  padding:44px 0 32px;font-size:.86rem;
+  border-top:1px solid var(--line);
+}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center;}
+footer .brand{font-family:var(--mono);color:var(--white);font-size:.92rem;}
+footer .note{color:#6b7278;font-size:.78rem;max-width:44ch;}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .bg-rain{animation:none;}
+}
